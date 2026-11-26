@@ -58,8 +58,36 @@ footer { border-top: 1px solid rgba(255, 255, 255, .25); color: #fff; font-size:
 .foot a { color: #fff; margin-right: 12px; }
 .foot p { margin: 0; text-align: right; }
 
+/* Home admin */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.ghost { width: auto; height: 36px; padding: 0 16px; background: #fff; color: #2D52EC; }
+.tabs { width: 100%; display: flex; gap: 8px; }
+.tabs a {
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tabs a.on { background: #fff; color: #1c2a1e; }
+
+.panel { width: 100%; height: fit-content; background: #fff; border-radius: 12px; padding: 28px; }
+.tag { padding: 4px 10px; border-radius: 99px; background: #eef3ee; color: #4B714F; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.welcome { margin: 12px 0 6px; font-size: 40px; color: #4B714F; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.tile { padding: 16px 18px; border: 1px solid #dde5dd; border-radius: 8px; background: #f1f5f0; }
+.tile small { color: #4B714F; font-weight: 700; }
+.tile h2 { margin: 4px 0; }
+.tile p { margin: 0 0 10px; font-size: 13px; color: #555; }
+.tile a { color: #2D52EC; font-size: 13px; font-weight: 700; text-decoration: none; }
+
 @media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .welcome { font-size: 28px; }
   .card { padding: 24px; }
   .foot { flex-direction: column; align-items: flex-start; }
   .foot p { text-align: left; }
 }
+
