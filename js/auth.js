@@ -15,11 +15,8 @@ form.addEventListener('submit', (e) => {
   }
   if (USERS[user] === pass) {
     sessionStorage.setItem('user', user);
-    if (user === 'admin') {
-      location.href = 'admin.html';
-      return;
-    }
-    return show('Ingreso exitoso. Bienvenido, ' + user + '.', true);
+    location.href = user === 'admin' ? 'admin.html' : 'user.html';
+    return;
   }
   show('Usuario o contraseña incorrectos.', false);
 });
