@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #dde5dd; }
+    th { background: #f1f5f0; font-size: 11px; text-transform: uppercase; }
+    .num { text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="wrap bar">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+    <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+    <nav class="tabs" aria-label="Principal">
+      <a href="admin.html">Home</a>
+      <a class="on" href="productos.html">Productos</a>
+      <a href="#">Procesamiento</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1 class="welcome">Productos</h1>
+      <p class="sub">Inventario general de productos.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Producto_número</th><th>Imagen</th><th>Nombre</th>
+            <th class="num">Cantidad</th><th class="num">Valor</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>S</td><td>Spaghetti 400 g</td><td class="num">120</td><td class="num">$1.290</td><td>Habilitado</td></tr>
+          <tr><td>2</td><td>T</td><td>Tallo de apio atado</td><td class="num">40</td><td class="num">$990</td><td>Habilitado</td></tr>
+          <tr><td>3</td><td>T</td><td>Tallo de perejil</td><td class="num">25</td><td class="num">$590</td><td>Habilitado</td></tr>
+          <tr><td>4</td><td>T</td><td>Tallo de brócoli</td><td class="num">18</td><td class="num">$1.490</td><td>Habilitado</td></tr>
+          <tr><td>5</td><td>A</td><td>Arroz grado 1 kg</td><td class="num">300</td><td class="num">$1.590</td><td>Habilitado</td></tr>
+          <tr><td>10</td><td>T</td><td>Tomates kg</td><td class="num">0</td><td class="num">$1.890</td><td>Deshabilitado</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js"></script>
+</body>
+</html>
