@@ -55,6 +55,10 @@ function cargarFilas(lineas = []) {
   recalcular();
 }
 
+function filaVacia(tr) {
+  return !tr.dataset.pid && !tr.querySelector('.cant').value.trim() && !tr.querySelector('.prod-in').value.trim();
+}
+
 function recalcular() {
   let total = 0;
   const filas = document.querySelectorAll('#filas tr');
@@ -69,11 +73,13 @@ function recalcular() {
   });
   $('total').value = clp(total);
   $('cnt').textContent = filas.length + (filas.length === 1 ? ' fila' : ' filas');
-  $('btn-menos').disabled = filas.length <= 1;
+  $('btn-menos').disabled = [...filas].filter(filaVacia).length <= 1;
 }
 
 $('btn-mas').addEventListener('click', () => { agregarFila(); recalcular(); });
-$('btn-menos').addEventListener('click', () => { $('filas').lastElementChild.remove(); recalcular(); });
+$('btn-menos').addEventListener('click', () => { const vacias = [...$('filas').children].filter(filaVacia);
+  if (vacias.length > 1) vacias.at(-1).remove();
+  recalcular(); });
 
 // Buscador: sugiere desde 3 letras y fija el producto cuando el texto coincide exacto
 $('filas').addEventListener('input', (e) => {
