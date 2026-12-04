@@ -21,7 +21,7 @@ const INICIAL = [
   [11, 'Huevos Docena', 95, 3490],
   [12, 'Detergente líquido 3 L', 33, 6990],
 ].map(([id, nombre, cantidad, valor]) => ({
-  id, nombre, cantidad, valor, imagen: '',
+  id, nombre, cantidad, valor,
   estado: cantidad === 0 ? 'Deshabilitado' : 'Habilitado',
 }));
 
@@ -71,14 +71,6 @@ function confirmar({ titulo, texto, si, peligro, accion }) {
 $('modal-no').addEventListener('click', () => $('modal').close());
 
 
-function miniatura(p) {
-  const letra = esc(p.nombre.charAt(0).toUpperCase());
-  const img = p.imagen
-    ? `<img src="${esc(p.imagen)}" alt="" data-l="${letra}" onerror="this.replaceWith(this.dataset.l)">`
-    : letra;
-  return `<span class="thumb">${img}</span>`;
-}
-
 function renderTabla() {
   $('tbody').innerHTML = productos.map((p) => {
     const estado = estadoDe(p);
@@ -87,7 +79,6 @@ function renderTabla() {
     return `<tr class="${marcado ? 'sel' : ''}">
       <td><input type="checkbox" data-id="${p.id}" aria-label="Seleccionar ${esc(p.nombre)}" ${marcado ? 'checked' : ''}></td>
       <td><strong>${p.id}</strong></td>
-      <td>${miniatura(p)}</td>
       <td>${esc(p.nombre)}</td>
       <td class="num">${p.cantidad}</td>
       <td class="num">${clp(p.valor)}</td>
@@ -116,7 +107,6 @@ function abrirForm(p) {
   $('f-valor').value = p ? p.valor : '';
   $('f-valor').readOnly = !!p;
   $('f-valor-ayuda').textContent = p ? 'Bloqueado: producto usado en pedidos e históricos.' : '';
-  $('f-imagen').value = p ? p.imagen : '';
   $('f-estado').value = p ? estadoDe(p) : 'Habilitado';
   $('f-error').textContent = '';
   mostrar('form');
@@ -141,7 +131,7 @@ $('btn-borrar').addEventListener('click', () => confirmar({
   texto: 'Se limpiarán los campos editables del formulario.',
   si: 'Sí, borrar',
   accion: () => {
-    $('f-nombre').value = $('f-cantidad').value = $('f-imagen').value = '';
+    $('f-nombre').value = $('f-cantidad').value = '';
     if (!$('f-valor').readOnly) $('f-valor').value = '';
     $('f-estado').value = 'Habilitado';
     $('f-error').textContent = '';
@@ -153,18 +143,16 @@ $('form').addEventListener('submit', (e) => {
   const nombre = $('f-nombre').value.trim();
   const cant = $('f-cantidad').value.trim();
   const valor = $('f-valor').value.trim();
-  const imagen = $('f-imagen').value.trim();
 
   const error =
     !nombre ? 'Ingresa el nombre del producto.' :
     !/^\d+$/.test(cant) ? 'La cantidad debe ser un entero mayor o igual a 0.' :
-    !/^\d+$/.test(valor) || Number(valor) === 0 ? 'El valor debe ser un entero mayor a 0.' :
-    imagen && !/^https?:\/\//i.test(imagen) ? 'La imagen debe ser una URL que empiece con http:// o https://.' : '';
+    !/^\d+$/.test(valor) || Number(valor) === 0 ? 'El valor debe ser un entero mayor a 0.' : '';
   if (error) { $('f-error').textContent = error; return; }
 
   const cantidad = Number(cant);
   const datos = {
-    nombre, cantidad, valor: Number(valor), imagen,
+    nombre, cantidad, valor: Number(valor),
     estado: cantidad === 0 ? 'Deshabilitado' : $('f-estado').value,
   };
 
