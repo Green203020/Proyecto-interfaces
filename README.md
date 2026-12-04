@@ -1,6 +1,6 @@
 # Supermercado Green 
 
-Aplicación académica de gestión de pedidos con HTML5, CSS3 y JavaScript. No requiere backend ni dependencias.
+Aplicación del sistema de gestión de pedidos con HTML5, CSS3 y JavaScript
 
 ## Ejecución
 1. Extraer el ZIP y abrir la carpeta que contiene `index.html` en Visual Studio Code.
@@ -28,4 +28,3 @@ Los productos, pedidos e intentos fallidos se guardan en localStorage; la sesió
 3. Admin: comprobar menú Procesamiento de Pedido, tabla y formulario sin imagen; crear, editar y eliminar un producto de prueba.
 4. Procesar un pedido y verificar restricciones de perfiles y cierre de sesión.
 
-Las credenciales y los datos son de demostración. No usar información personal real. Los controles del navegador no sustituyen autorización de servidor.
